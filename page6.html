@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Train Schedule Page</title>
+<style>
+   * {margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI", Arial, Helvetica, sans-serif;}
+   body {
+       background: url("https://i.pinimg.com/1200x/e4/d9/3a/e4d93a8222ebd52c0a88416c52e469a8.jpg") no-repeat center center/cover;
+       min-height:100vh; display:flex; flex-direction:column;
+   }
+   /* Navbar */
+   .navbar {
+       background: rgba(255,182,193,0.85); display:flex; justify-content:space-between; align-items:center;
+       padding:15px 40px; position:relative;
+   }
+   .logo {display:flex; align-items:center; gap:10px; font-weight:bold; font-size:18px; color:#a64d79;}
+   .logo img {width:35px; height:35px;}
+   .nav-links {display:flex; gap:25px; list-style:none;}
+   .nav-links li a {text-decoration:none; color:#a64d79; font-weight:bold;}
+   .nav-links li a:hover {color:#cc6699;}
+   .hamburger {display:none; flex-direction:column; cursor:pointer; gap:5px;}
+   .hamburger div {width:25px; height:3px; background-color:#a64d79;}
+   @media(max-width:768px){
+       .nav-links {position:absolute; top:70px; right:0; background: rgba(255,182,193,0.95); flex-direction:column; width:200px; padding:20px; display:none; border-radius:10px 0 0 10px; z-index:1000;}
+       .nav-links.active {display:flex;}
+       .hamburger {display:flex;}
+   }
+
+    /* Create Account Button */
+    .create-account-btn {
+        background: linear-gradient(to right, #ffc0cb, #ffdde6);
+        color: #a64d79;
+        border: 2px solid #ffb6c1;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .create-account-btn:hover {
+        background: linear-gradient(to right, #ffb6c1, #ffccdd);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+    }
+
+   /* Schedule Container - replaces confirmation */
+   .schedule-container {
+       flex:1; display:flex; justify-content:center; align-items:center; flex-direction:column;
+       background: rgba(255,228,240,0.7); margin:40px auto; padding:40px; border-radius:25px; max-width:800px; width:90%;
+   }
+   
+   .schedule-container h1 {
+       color:#cc6699; margin-bottom:20px; display:flex; align-items:center; justify-content:center;
+       font-size:32px;
+   }
+   
+   .schedule-container h1 img {width:50px; height:50px; margin-left:10px;}
+   
+   /* Station List */
+   .station-list {
+       width:100%;
+       margin:20px 0;
+   }
+   
+   .station-item {
+       display:flex;
+       justify-content:space-between;
+       align-items:center;
+       padding:15px 20px;
+       background:white;
+       border-radius:50px;
+       margin-bottom:10px;
+       border:2px solid #ffb6c1;
+       transition:all 0.3s ease;
+   }
+   
+   .station-item:hover {
+       transform:translateX(5px);
+       box-shadow:0 5px 15px rgba(255,182,193,0.3);
+   }
+   
+   .station-name {
+       font-weight:bold;
+       color:#a64d79;
+       font-size:16px;
+   }
+   
+   .station-time {
+       background:#ffd6e8;
+       padding:5px 15px;
+       border-radius:50px;
+       color:#a64d79;
+       font-weight:600;
+   }
+   
+   /* Schedule Grid for Weekly Schedule */
+   .weekly-schedule {
+       display:grid;
+       grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+       gap:15px;
+       width:100%;
+       margin:30px 0;
+   }
+   
+   .day-card {
+       background:white;
+       padding:15px;
+       border-radius:20px;
+       text-align:center;
+       border:2px solid #ffb6c1;
+   }
+   
+   .day-name {
+       font-weight:bold;
+       color:#cc6699;
+       margin-bottom:8px;
+   }
+   
+   .day-hours {
+       color:#a64d79;
+       font-size:14px;
+   }
+   
+   .note {
+       color:#a64d79;
+       font-style:italic;
+       margin:20px 0;
+       padding:15px;
+       background:rgba(255,255,255,0.5);
+       border-radius:20px;
+   }
+   
+   .back-btn {
+       padding:12px 30px; background: linear-gradient(to right,#ffc0cb,#ffdde6); color:#a64d79;
+       border:2px solid #ffb6c1; border-radius:50px; cursor:pointer; font-weight:bold; text-decoration:none;
+       display:inline-block; margin-top:20px; transition:all 0.3s ease;
+   }
+   
+   .back-btn:hover {
+       background: linear-gradient(to right,#ffb6c1,#ffccdd);
+       transform:translateY(-2px);
+       box-shadow:0 5px 15px rgba(255,182,193,0.4);
+   }
+   
+   footer {text-align:center; padding:15px; background:#ffd6e8; color:#a64d79; font-size:13px; width:100%;}
+</style>
+</head>
+<body>
+
+   <!-- Navbar -->
+   <div class="navbar">
+       <div class="logo">
+           Trailily
+           <img src="https://media.giphy.com/media/u8WnYUaO6weIylejhC/giphy.gif" alt="Sakura Sticker">
+       </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="page4.html">Train Fare</a></li>
+            <li><a href="page6.html">Train Schedule</a></li>
+            <li><a href="page5.html">Help</a></li>
+            <li><a href="page3.html" class="create-account-btn">Create Account</a></li>
+        </ul>
+       <div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+   </div>
+
+   <!-- Schedule Section -->
+   <div class="schedule-container">
+       <h1>
+           MRT-3 Train Schedule
+           <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dzBsMDdveTd0MG5kNml2b2RjZzkwdHBhZ3VqZGMzd3Fidm96djRxMiZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/jZ2AzrOHK6gkrKPOnW/giphy.gif"
+                alt="Train Sticker">
+       </h1>
+       
+       <p style="color:#a64d79; margin-bottom:20px;">North Avenue to Taft Avenue · Station Schedule</p>
+       
+       <!-- Station List with Times -->
+       <div class="station-list">
+           <div class="station-item">
+               <span class="station-name">🚉 North Avenue</span>
+               <span class="station-time">First: 4:30 AM | Last: 10:30 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Quezon Avenue</span>
+               <span class="station-time">First: 4:32 AM | Last: 10:28 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Kamuning</span>
+               <span class="station-time">First: 4:34 AM | Last: 10:26 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Araneta Center-Cubao</span>
+               <span class="station-time">First: 4:37 AM | Last: 10:23 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Santolan-Annapolis</span>
+               <span class="station-time">First: 4:40 AM | Last: 10:20 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Ortigas</span>
+               <span class="station-time">First: 4:43 AM | Last: 10:17 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Shaw Boulevard</span>
+               <span class="station-time">First: 4:45 AM | Last: 10:15 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Boni</span>
+               <span class="station-time">First: 4:47 AM | Last: 10:13 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Guadalupe</span>
+               <span class="station-time">First: 4:50 AM | Last: 10:10 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Buendia</span>
+               <span class="station-time">First: 4:53 AM | Last: 10:07 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Ayala</span>
+               <span class="station-time">First: 4:56 AM | Last: 10:04 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Magallanes</span>
+               <span class="station-time">First: 4:58 AM | Last: 10:02 PM</span>
+           </div>
+           <div class="station-item">
+               <span class="station-name">🚉 Taft Avenue</span>
+               <span class="station-time">First: 5:00 AM | Last: 10:00 PM</span>
+           </div>
+       </div>
+       
+       <!-- Weekly Schedule -->
+       <h2 style="color:#cc6699; margin:30px 0 20px;">Weekly Operating Hours</h2>
+       
+       <div class="weekly-schedule">
+           <div class="day-card">
+               <div class="day-name">Monday - Friday</div>
+               <div class="day-hours">4:30 AM - 10:30 PM</div>
+           </div>
+           <div class="day-card">
+               <div class="day-name">Saturday</div>
+               <div class="day-hours">5:00 AM - 10:00 PM</div>
+           </div>
+           <div class="day-card">
+               <div class="day-name">Sunday</div>
+               <div class="day-hours">5:00 AM - 9:30 PM</div>
+           </div>
+           <div class="day-card">
+               <div class="day-name">Holidays</div>
+               <div class="day-hours">5:00 AM - 9:30 PM</div>
+           </div>
+       </div>
+       
+       <div class="note">
+           ⏰ Train intervals: Every 3-5 minutes during peak hours · 7-10 minutes during off-peak
+       </div>
+       
+       <a href="index.html" class="back-btn">← Back to Home</a>
+   </div>
+
+   <!-- Footer -->
+   <footer>
+        Yelims 𐔌՞ ܸ.ˬ.ܸ՞𐦯 Lvfoxkk · ICT 9 · © 2026 Trailily
+   </footer>
+
+   <script>
+       function toggleMenu() {
+           document.querySelector('.nav-links').classList.toggle('active');
+       }
+   </script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Confirmation Page</title>
+<style>
+   * {margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI", Arial, Helvetica, sans-serif;}
+   body {
+       background: url("https://i.pinimg.com/1200x/e4/d9/3a/e4d93a8222ebd52c0a88416c52e469a8.jpg") no-repeat center center/cover;
+       min-height:100vh; display:flex; flex-direction:column;
+   }
+   /* Navbar */
+   .navbar {
+       background: rgba(255,182,193,0.85); display:flex; justify-content:space-between; align-items:center;
+       padding:15px 40px; position:relative;
+   }
+   .logo {display:flex; align-items:center; gap:10px; font-weight:bold; font-size:18px; color:#a64d79;}
+   .logo img {width:35px; height:35px;}
+   .nav-links {display:flex; gap:25px; list-style:none;}
+   .nav-links li a {text-decoration:none; color:#a64d79; font-weight:bold;}
+   .nav-links li a:hover {color:#cc6699;}
+   .hamburger {display:none; flex-direction:column; cursor:pointer; gap:5px;}
+   .hamburger div {width:25px; height:3px; background-color:#a64d79;}
+   @media(max-width:768px){
+       .nav-links {position:absolute; top:70px; right:0; background: rgba(255,182,193,0.95); flex-direction:column; width:200px; padding:20px; display:none; border-radius:10px 0 0 10px;}
+       .nav-links.active {display:flex;}
+       .hamburger {display:flex;}
+   }
+   .confirmation {
+       flex:1; display:flex; justify-content:center; align-items:center; flex-direction:column;
+       background: rgba(255,228,240,0.7); margin:40px auto; padding:50px; border-radius:25px; max-width:500px; text-align:center;
+   }
+   .confirmation h1 {color:#cc6699; margin-bottom:20px; display:flex; align-items:center; justify-content:center;}
+   .confirmation h1 img {width:50px; height:50px; margin-left:10px;}
+   .confirmation p {color:#a64d79; margin-bottom:30px;}
+   .back-btn {
+       padding:10px 25px; background: linear-gradient(to right,#ffc0cb,#ffdde6); color:#a64d79;
+       border:none; border-radius:25px; cursor:pointer; font-weight:bold; text-decoration:none;
+   }
+   footer {text-align:center; padding:15px; background:#ffd6e8; color:#a64d79; font-size:13px;}
+</style>
+</head>
+<body>
+
+   <!-- Navbar -->
+   <div class="navbar">
+       <div class="logo">
+           Trailily
+           <img src="https://media.giphy.com/media/u8WnYUaO6weIylejhC/giphy.gif" alt="Sakura Sticker">
+       </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="page4.html">Train Fare</a></li>
+            <li><a href="page6.html">Train Schedule</a></li>
+            <li><a href="page5.html">Help</a></li>
+            <li><a href="page3.html" class="create-account-btn">Create Account</a></li>
+        </ul>
+       <div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+   </div>
+
+
+   <!-- Confirmation Section -->
+   <div class="confirmation">
+       <h1>
+           Purchased Confirmed!
+           <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dzBsMDdveTd0MG5kNml2b2RjZzkwdHBhZ3VqZGMzd3Fidm96djRxMiZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/jZ2AzrOHK6gkrKPOnW/giphy.gif"
+                alt="Celebration Sticker">
+       </h1>
+       <p>Your ticket has been successfully added to the cart. Thank you for your purchase!</p>
+       <a href="index.html" class="back-btn">Back to Home</a>
+   </div>
+
+
+   <!-- Footer -->
+   <footer>
+        Yelims 𐔌՞ ܸ.ˬ.ܸ՞𐦯 Lvfoxkk · ICT 9 · © 2026 Trailily
+   </footer>
+
+
+   <script>
+       function toggleMenu() {
+           document.querySelector('.nav-links').classList.toggle('active');
+       }
+   </script>
+
+
+</body>
+</html>
+
